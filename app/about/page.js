@@ -12,7 +12,7 @@ export default function About() {
         <img className="art" src="/images/portrait.svg" alt="Stylized portrait illustration of Vikesh" />
         <div>
           <p>{profile.summary}</p>
-          <p style={{ marginTop: 16 }}>Before moving into frontend work I spent 8 months in customer support, so I write interfaces with real users' problems in mind.</p>
+          <p style={{ marginTop: 16 }}>Before moving into frontend work I spent 10 months in customer support, so I write interfaces with real users' problems in mind.</p>
           <div className="chips"><span className="chip">Hindi</span><span className="chip">English</span><span className="chip">{profile.location}</span></div>
         </div>
       </div>

@@ -5,7 +5,8 @@ export default function Home() {
   const headline = `Hi, I'm ${profile.name} I build fast, clean interfaces`;
   const highlight = "fast, clean";
   const highlightStart = headline.indexOf(highlight);
-  const characters = Array.from(headline);
+  const wordsAndSpaces = headline.match(/\S+|\s+/g) || [];
+  let characterIndex = 0;
 
   return (
     <>
@@ -14,19 +15,33 @@ export default function Home() {
           <h1 className="animated-headline" aria-label={headline}>
             <span className="sr-only">{headline}</span>
             <span aria-hidden="true">
-              {characters.map((character, index) => {
-                const isHighlighted = index >= highlightStart && index < highlightStart + highlight.length;
-                const letter = (
-                  <span
-                    className={`hero-char${character === " " ? " hero-space" : ""}`}
-                    key={index}
-                    style={{ animationDelay: `${index * 18}ms` }}
-                  >
-                    {character}
+              {wordsAndSpaces.map((wordOrSpace, tokenIndex) => {
+                const startIndex = characterIndex;
+                characterIndex += Array.from(wordOrSpace).length;
+
+                if (/^\s+$/.test(wordOrSpace)) {
+                  return (
+                    <span className="hero-char hero-space" key={tokenIndex} style={{ animationDelay: `${startIndex * 18}ms` }}>
+                      {wordOrSpace}
+                    </span>
+                  );
+                }
+
+                const letters = Array.from(wordOrSpace).map((character, index) => {
+                  const absoluteIndex = startIndex + index;
+                  return (
+                    <span className="hero-char" key={absoluteIndex} style={{ animationDelay: `${absoluteIndex * 18}ms` }}>
+                      {character}
+                    </span>
+                  );
+                });
+                const isHighlighted = startIndex < highlightStart + highlight.length && characterIndex > highlightStart;
+
+                return (
+                  <span className="hero-word" key={tokenIndex}>
+                    {isHighlighted ? <em>{letters}</em> : letters}
                   </span>
                 );
-
-                return isHighlighted ? <em key={index}>{letter}</em> : letter;
               })}
             </span>
           </h1>
